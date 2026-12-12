@@ -21,7 +21,6 @@ env.GameOfChoice = state
 
 local SMUGLIB_URLS = {
     "https://raw.githubusercontent.com/Xa3ro5/LifeIsRoblox/refs/heads/main/SmugLibCoreV2.lua",
-    "https://pastebin.com/raw/CkVW0eJZ"
 }
 local Library
 do
