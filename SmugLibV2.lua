@@ -29,23 +29,18 @@ do
         local freshUrl = url .. "?smuglib=" .. game:GetService("HttpService"):GenerateGUID(false)
         local ok, source = pcall(game.HttpGet, game, freshUrl, true)
         if ok and type(source) == "string" and source ~= "" then
-            if not source:find("-- Keyforge gate:", 1, true)
-                or not source:find("SmugLibKeyforgeKeys", 1, true) then
-                warn("[KeyForge] Make sure you use the latest SmugLibCoreV2 to the remote source.")
-                return
-            end
             local compile = loadstring(source)
             if compile then
                 local ran, lib = pcall(compile)
                 if not ran then warn(tostring(lib)) return end
-                if ran and type(lib) == "table" then Library = lib break end
+                if ran and type(lib) == "table" and type(lib.CreateWindow) == "function" then Library = lib break end
             end
         end
     end
     if not Library then warn("[SmugLib] Failed to load SmugLibV2") return end
 end
 
-local win = Library:CreateWindow("My UI", {
+local win = Library:CreateWindow("KeyForge  ·  SmugLib V2", {
     Width = 620,
     Height = 460,
     ToggleKey = Enum.KeyCode.RightShift,
@@ -54,6 +49,19 @@ local win = Library:CreateWindow("My UI", {
 })
 state.win = win
 state.gui = type(win.GetGui) == "function" and win:GetGui() or nil
+
+if type(win.RegisterTranslations) == "function" then
+    win:RegisterTranslations({
+        ru = {
+            ["KeyForge  ·  SmugLib V2"] = "KeyForge  ·  SmugLib V2",
+            ["Update SmugLibCoreV2 to use TableWindow."] = "Обновите SmugLibCoreV2 для использования TableWindow.",
+        },
+        es = {
+            ["KeyForge  ·  SmugLib V2"] = "KeyForge  ·  SmugLib V2",
+            ["Update SmugLibCoreV2 to use TableWindow."] = "Actualiza SmugLibCoreV2 para usar TableWindow.",
+        },
+    })
+end
 
 local tab = win:Folder("main")
 local sec = tab:Section("legit")
@@ -84,6 +92,12 @@ end, "")
 sec:Checklist("ESP elements", {"Box", "Name", "Health", "Tracer"}, function(list)
     print("[esp]", table.concat(list, ", "))
 end, {"Box", "Name"})
+
+if type(sec.ColorPicker) == "function" then
+    sec:ColorPicker("ESP Color", Color3.fromRGB(168, 85, 247), function(col)
+        print("[esp color]", col)
+    end)
+end
 
 -- TableWindow: combine as many independent rows as needed in one floating panel.
 local tableExample = tab:Section("Universal table example")
